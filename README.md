@@ -1,6 +1,6 @@
 # Port-Lagune : Après
 
-Jeu d'aventure 3D original, jouable dans le navigateur (ordinateur).
+Jeu d'aventure 3D original, jouable dans le navigateur (ordinateur et téléphone).
 
 **Jouer : https://deborah-gbane.github.io/port-lagune-apres/**
 

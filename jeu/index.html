@@ -93,9 +93,19 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <meta name='robots' content='noindex'>
-	</head>
+	<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+#tourne { display: none; }
+@media (orientation: portrait) and (pointer: coarse) { #tourne { display: flex; position: fixed; inset: 0; z-index: 9; align-items: center; justify-content: center; text-align: center; padding: 32px; background: #14100d; color: #f3e9dc; font: 600 22px/1.5 sans-serif; } }
+</style>
+<script>
+// Plein écran et paysage au premier toucher (Android ; l'iPhone ne le permet pas)
+addEventListener('touchend', () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().then(() => screen.orientation.lock?.('landscape')).catch(() => {}) })
+</script>
+</head>
 	<body>
-		<canvas id="canvas">
+		<div id="tourne">Tourne ton téléphone pour jouer.</div>
+<canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
 
@@ -111,8 +121,9 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":57490764,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":57496552,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
+if (matchMedia('(pointer: coarse)').matches) { GODOT_CONFIG.mainPack = 'mobile.pck'; GODOT_CONFIG.fileSizes['mobile.pck'] = 26171104; }
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
