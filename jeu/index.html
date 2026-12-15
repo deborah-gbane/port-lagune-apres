@@ -95,16 +95,25 @@ body {
 <meta name='robots' content='noindex'>
 	<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <style>
+#status { background: linear-gradient(#14100d99, #14100dee), #14100d url(fond.jpg) center/cover; font: 600 18px/1.5 sans-serif; color: #f3e9dc; text-align: center; }
+#status-splash, #status-progress { display: none !important; }
+#attente { padding: 0 24px; }
+#attente h1 { font-size: 30px; margin: 0 0 24px; }
+#attente p { margin: 12px 0 0; }
+#attente small { font-weight: 400; opacity: .85; }
+#rail { width: min(420px, 78vw); height: 8px; margin: 0 auto; border-radius: 4px; overflow: hidden; background: #ffffff33; }
+#barre { height: 100%; background: #f2c25e; transform: scaleX(0); transform-origin: left; }
 #tourne { display: none; }
-@media (orientation: portrait) and (pointer: coarse) { #tourne { display: flex; position: fixed; inset: 0; z-index: 9; align-items: center; justify-content: center; text-align: center; padding: 32px; background: #14100d; color: #f3e9dc; font: 600 22px/1.5 sans-serif; } }
+@media (orientation: portrait) and (pointer: coarse) { #tourne { display: flex; position: fixed; inset: 0; z-index: 9; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 32px; background: #14100d; color: #f3e9dc; font: 600 22px/1.5 sans-serif; } }
 </style>
 <script>
 // Plein écran et paysage au premier toucher (Android ; l'iPhone ne le permet pas)
 addEventListener('touchend', () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().then(() => screen.orientation.lock?.('landscape')).catch(() => {}) })
 </script>
+<script src="demarrage.js"></script>
 </head>
 	<body>
-		<div id="tourne">Tourne ton téléphone pour jouer.</div>
+		<div id="tourne">Tourne ton téléphone pour jouer.<br><br><small>Si l'écran ne tourne pas, désactive le verrouillage de la rotation.</small></div>
 <canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
@@ -114,6 +123,7 @@ addEventListener('touchend', () => { if (!document.fullscreenElement) document.d
 		</noscript>
 
 		<div id="status">
+			<div id="attente"><h1>Port-Lagune : Après</h1><div id="rail"><div id="barre"></div></div><p id="phrase" role="status"></p><small>La première fois, compte une à deux minutes. Garde cette page ouverte.</small></div>
 			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
@@ -121,10 +131,11 @@ addEventListener('touchend', () => { if (!document.fullscreenElement) document.d
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":57496680,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":57496440,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
-if (matchMedia('(pointer: coarse)').matches) { GODOT_CONFIG.mainPack = 'mobile.pck'; GODOT_CONFIG.fileSizes['mobile.pck'] = 26171232; }
+if (matchMedia('(pointer: coarse)').matches) { GODOT_CONFIG.mainPack = 'mobile.pck'; GODOT_CONFIG.fileSizes['mobile.pck'] = 26170992; }
 const engine = new Engine(GODOT_CONFIG);
+preparer(engine);
 
 (function () {
 	const statusOverlay = document.getElementById('status');
