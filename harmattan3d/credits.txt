@@ -14,7 +14,7 @@ Modèles sous licence Creative Commons Attribution 4.0 (https://creativecommons.
 - « Santa Hat » par 3d-Pauer : https://sketchfab.com/3d-models/73e47e8d858f4d5992508da5987951b2
 - « Realistic Palm Tree Model vol.1 » par aliyeredon : https://sketchfab.com/3d-models/24bc514ac5e04e56a97fcb9b555aa67d
 
-Awa et ses animations : Microsoft Rocketbox (licence MIT, Copyright (c) 2020 Microsoft), textures recolorées.
+Awa, Kofi, Mariam, Moussa, Yao et leurs animations : Microsoft Rocketbox (licence MIT, Copyright (c) 2020 Microsoft), textures recolorées.
 Buste, bouée, tronc, panier, bananes, caisse, lampadaire, façades, sols et ciel : Poly Haven (CC0).
 Affichage 3D : three.js (licence MIT, Copyright © 2010-2024 three.js authors).
 Musique : d'après « Carol of the Bells » (M. Leontovytch, domaine public).
