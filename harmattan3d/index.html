@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <title>La nuit de l'Harmattan 3D</title>
 <meta name="claude:search" content="Jeu d'aventure de Noël en 3D réaliste, en français, au doigt ou au clavier. Cinq scènes de nuit vues derrière le personnage : course sur les toits, pirogue sur la lagune, marché à traverser sans bruit, vol en traîneau dans la tempête de sable et combat final contre un géant de sable. Version 3D de La nuit de l'Harmattan.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito+Sans:wght@600;800&display=swap">
 <style>
 :root{color-scheme:dark}
@@ -37,9 +37,16 @@ button:focus-visible{outline:3px solid #ffbf5a;outline-offset:3px}
 #persos{display:flex;gap:6px;margin-top:12px}#persos button{flex:1;padding:4px 0 6px;background:#2a2f3b;font-size:13px;line-height:1.2;border:2px solid transparent}#persos img{display:block;margin:0 auto 3px;width:100%;max-width:56px;height:auto;border-radius:8px}#persos [aria-pressed=true]{border-color:#ffbf5a;background:#3d3524}
 #credits{margin-top:12px;font-size:13px}#credits a{color:#c9bda9}
 #mot{position:fixed;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);text-align:center;bottom:26px;font-size:20px;line-height:1.3;text-shadow:0 0 10px #000,0 1px 3px #000,0 0 22px #000;pointer-events:none}
+#suite{width:100%;margin-top:8px;background:#2a2f3b}
+#carte.accueil{background:linear-gradient(#0b132466,#0b132400 24%,#0b132400 46%,#0b1324e0 66%);top:0;bottom:0;left:0;right:0;max-width:none;max-height:none;margin:0;border-radius:0;transform:none;width:auto;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom));text-align:center}
+#carte.accueil>*{width:100%;max-width:430px}
+#carte.accueil #heure{margin:0!important;text-shadow:0 1px 8px #000}#carte.accueil h1{font-size:clamp(32px,9.5vw,60px);text-shadow:0 2px 18px #0b1324,0 0 40px #0b1324}
+#carte.accueil #texte{text-shadow:0 1px 8px #000}#carte.accueil #go{min-height:60px;font-size:24px;box-shadow:0 6px 24px #c22f2266}
+@media(orientation:portrait){#carte.accueil #heure{order:-3}#carte.accueil h1{order:-2;margin-bottom:auto;max-width:none}}
+@media(orientation:portrait) and (max-height:700px){#carte.accueil #texte{display:none}#carte.accueil #go{min-height:50px}#suite{font-size:15px;padding:0 6px}#carte.accueil #credits{margin-top:6px}}
 [hidden]{display:none!important}
-@media(orientation:landscape),(min-width:760px){#carte{left:auto;right:4vw;width:44vw;bottom:auto;top:50%;transform:translateY(-50%);margin:0}#carte h1{font-size:clamp(24px,3.6vw,42px)}#mot{bottom:14px}}
-@media(max-height:480px){#carte{padding:10px 20px 12px;width:54vw;max-height:calc(100% - 14px)}#carte p{margin-bottom:8px;font-size:15px;line-height:1.3}#go{min-height:46px}#choix,#reglages,#credits,#persos{margin-top:8px}#persos img{max-width:34px}}
+@media(orientation:landscape),(min-width:760px){#carte{left:auto;right:4vw;width:44vw;bottom:auto;top:50%;transform:translateY(-50%);margin:0}#carte h1{font-size:clamp(24px,3.6vw,42px)}#mot{bottom:14px}#carte.accueil{justify-content:center;align-items:flex-start;text-align:left;padding-left:max(5vw,env(safe-area-inset-left));background:linear-gradient(90deg,#0b1324e6,#0b1324a6 38%,#0b132400 62%)}#carte.accueil>*{max-width:min(46vw,480px)}}
+@media(max-height:480px){#carte{padding:10px 20px 12px;width:54vw;max-height:calc(100% - 14px)}#carte p{margin-bottom:8px;font-size:15px;line-height:1.3}#go{min-height:46px}#choix,#reglages,#credits,#persos{margin-top:8px}#persos img{max-width:34px}#carte.accueil h1{font-size:30px;margin-bottom:4px}#carte.accueil #go{min-height:46px;font-size:20px}#carte.accueil #suite{min-height:40px;margin-top:6px}#carte.accueil #persos button span{display:none}#carte.accueil #credits{position:absolute;right:16px;bottom:8px;width:auto}}
 </style></head><body>
 <canvas id="c" role="img" aria-label="Awa dans la nuit de Port-Lagune"></canvas>
 <div id="sang"></div>
@@ -47,8 +54,8 @@ button:focus-visible{outline:3px solid #ffbf5a;outline-offset:3px}
 <span id="cad"><svg viewBox="0 0 22 22" aria-hidden="true"><path fill="#f6ead8" d="M1 6h20v15H1z"/><path fill="#c22f22" d="M9 6h4v15H9zM11 6C2 0 2-1 6 0s5 6 5 6 1-5 5-6 4 0-5 6"/></svg><b id="nc">0</b></span><button id="pause">Pause</button></header>
 <div id="voile"></div>
 <div id="mot" role="status"></div>
-<section id="carte"><p id="heure">24 décembre, 23 h</p><h1 id="titre">La nuit de l'Harmattan</h1>
-<p id="texte">L'Harmattan, le vent de sable, a volé l'étoile du grand sapin et dispersé les cadeaux de Port-Lagune. Awa a jusqu'à minuit pour la reprendre.</p>
-<p id="bilan" hidden></p><button id="go" disabled>Chargement…</button><div id="persos" hidden role="group" aria-label="Choisis ton personnage"></div><div id="choix" hidden></div>
-<div id="reglages"><button id="facile">Mode facile : non</button><button id="son">Son : oui</button></div><div id="credits"><a href="credits.txt">Crédits</a></div></section>
+<section id="carte" class="accueil"><p id="heure">Un conte de Noël</p><h1 id="titre">La nuit de l'Harmattan</h1>
+<p id="texte">Le vent de sable a volé l'étoile du grand sapin. Aide le Père Noël à la retrouver avant minuit !</p>
+<p id="bilan" hidden></p><button id="go" disabled>Chargement…</button><button id="suite" hidden></button><div id="persos" hidden role="group" aria-label="Choisis ton personnage"></div><div id="choix" hidden></div>
+<div id="reglages"><button id="facile">Mode facile : non</button><button id="son">Son : oui</button><button id="maison" hidden>Accueil</button></div><div id="credits"><a href="credits.txt">Crédits</a></div></section>
 <script src="jeu.js"></script></body></html>
